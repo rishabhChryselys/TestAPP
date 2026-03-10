@@ -1,0 +1,10 @@
+# Top-level requirements for the Databricks Apps Python runtime.
+# Databricks Apps automatically installs packages listed here before launch.
+# FastAPI and uvicorn are already in the default Databricks runtime,
+# but pinning versions here ensures consistency.
+
+fastapi>=0.110.0
+uvicorn[standard]>=0.29.0
+sqlalchemy>=2.0.0
+pydantic>=2.0.0
+python-dotenv>=1.0.0

@@ -1,0 +1,12 @@
+# Databricks Apps launch configuration
+# Docs: https://docs.databricks.com/aws/en/dev-tools/databricks-apps/configuration
+
+command: ["uvicorn", "app:app", "--host", "0.0.0.0"]
+
+# Environment variables injected into the app at runtime
+env_vars:
+  # SQLite stored on DBFS so data survives app restarts within the same session.
+  # Note: DBFS is reset when you delete the cluster. For production use,
+  # replace with a proper database (Databricks SQL, PostgreSQL, etc.)
+  - name: DATABASE_URL
+    value: "sqlite:////dbfs/tmp/fastapi_app/app.db"
